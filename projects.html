@@ -486,6 +486,41 @@
     </div>
 
 
+    <!-- ── Project 3: RoboCup tactical strategy ── -->
+    <div class="project-card" data-index="3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div>
+          <p class="card-meta">AI &amp; Strategy</p>
+          <h2 class="card-title">Tactical Strategy: Humanoid Soccer (RoboCup)</h2>
+          <p class="card-date">Jan 2026 – Present</p>
+        </div>
+        <div class="card-toggle">+</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="card-body-content">
+            <p>
+              Tactical Strategy Subteam Lead for the Michigan Wolverbot Kickers (RoboCup humanoid soccer). We train and test the strategy that decides how our robots position, pass, and switch between attack and defense as a team.
+            </p>
+            <p class="body-section-label">Contributions</p>
+            <ul>
+              <li>Trained PPO policies in NVIDIA Isaac Lab on 14,718 FC Barcelona player-triad records (StatsBomb 360), paired with a behavior-tree strategy layer (Dynamic Stack Decider) for formations and attack/defense transitions.</li>
+              <li>Built a ROS 2 match-referee package and headless batch-testing harness; our strategy won 89% of 66 simulated games against an untuned baseline team.</li>
+              <li>Migrated the multi-agent training environment from Webots to NVIDIA Isaac Lab.</li>
+              <li>Diagnosed a silent communication failure in an inherited 80+ package ROS 2 stack and engineered upstream fixes.</li>
+              <li>Lead a subteam, including onboarding and project management.</li>
+            </ul>
+    
+            <p class="body-section-label">Demo Video</p>
+            <div class="embed-wrap">
+              <div class="embed-label">▶ Strategy Demonstration</div>
+              <iframe src="https://drive.google.com/file/d/1HyTUw8yIxkKpx6703U09FTAcXFDTOw5_/preview" height="400" allow="autoplay"></iframe>
+            </div>
+            <p>MuJoCo simulation: 5-minute 2v2 humanoid soccer match, final score 1–0. Red team: PPO-trained policies (trained in Isaac Lab on FC Barcelona tactical data) handling role switching, positioning, and shot selection. Blue team: untuned Bit-Bots (open source). Training and evaluation setup by HS for Michigan Wolverbot Kickers. Simulated humanoid models, not the 2027 Wolverbot competition robot.</p>
+          </div>
+        </div>
+      </div>
+    </div>
     
 
     <!-- ── Project 0: HRI Paper ── -->
@@ -532,7 +567,7 @@
     
 
     <!-- ── Project 0: AI Agent ── -->
-    <div class="project-card" data-index="0">
+    <!-- <div class="project-card" data-index="0">
       <div class="card-header" onclick="toggleCard(this)">
         <div>
           <p class="card-meta"> Reinforcement Learning · Club </p>
@@ -565,7 +600,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
     
 
     <!-- ── Project 1: Tour Guide Robot ── -->

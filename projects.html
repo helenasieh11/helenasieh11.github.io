@@ -22,6 +22,7 @@
       --heading:   #ffffff;
       --card:      #181b23;
       --nav-h:     64px;
+      --filter-h:  64px;
       --radius:    14px;
       --transition: 0.35s cubic-bezier(0.22,1,0.36,1);
     }
@@ -109,147 +110,129 @@
 
     .theme-btn:hover { border-color: var(--accent); }
 
+        :root { --side-w: 320px; }
+    .sidebar, .viewer, .shell > * { min-width: 0; }
+    .panel img, .panel iframe { max-width: 100%; }
     /* ─── PAGE HEADER ─── */
     .page-header {
       position: relative; z-index: 1;
-      padding: calc(var(--nav-h) + 60px) clamp(20px, 5vw, 60px) 60px;
-      max-width: 1100px; margin: 0 auto;
-      opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+      padding: calc(var(--nav-h) + 32px) clamp(20px, 4vw, 48px) 20px;
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
     }
+    .page-eyebrow { font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--accent); letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px; }
+    .page-title { font-family:'DM Serif Display',serif; font-size:clamp(2.2rem,5vw,3.6rem); line-height:1.05; letter-spacing:-.03em; color:var(--heading); }
+    .page-title em { font-style:italic; color:var(--accent); }
+    .page-subtitle { font-size:.98rem; color:var(--muted); font-weight:300; max-width:420px; }
 
-    .page-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem; color: var(--accent);
-      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px;
-    }
-
-    .page-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      line-height: 1.05; letter-spacing: -0.03em;
-      color: var(--heading);
-    }
-
-    .page-title em { font-style: italic; color: var(--accent); }
-
-    .page-subtitle {
-      margin-top: 20px; font-size: 1.05rem; color: var(--muted);
-      max-width: 480px; font-weight: 300;
-    }
-
-    /* ─── MAIN CONTENT ─── */
-    main {
+    /* ─── SHELL: sidebar + viewer ─── */
+    .shell {
       position: relative; z-index: 1;
-      max-width: 1100px; margin: 0 auto;
-      padding: 0 clamp(20px, 5vw, 60px) 120px;
+      max-width: 1320px; margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px) 80px;
+      display: grid; grid-template-columns: var(--side-w) minmax(0,1fr); gap: 28px; align-items: start;
     }
 
-    /* ─── PROJECT CARD ─── */
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 16px;
-      transition: border-color var(--transition);
-      overflow: hidden;
-
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s var(--transition), transform 0.6s var(--transition),
-                  border-color 0.25s, box-shadow 0.25s;
+    .sidebar {
+      position: sticky; top: calc(var(--nav-h) + 16px);
+      max-height: calc(100vh - var(--nav-h) - 32px);
+      display: flex; flex-direction: column; gap: 12px;
     }
 
-    .project-card.visible { opacity: 1; transform: translateY(0); }
-    .project-card.open { border-color: var(--accent); }
-
-    .project-card.open {
-      box-shadow: 0 0 0 1px var(--accent), 0 8px 32px color-mix(in srgb, var(--accent) 10%, transparent);
+    .search {
+      width: 100%; font: inherit; font-size: .9rem; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; outline: none; transition: border-color .2s;
     }
+    .search:focus { border-color: var(--accent); }
+    .search::placeholder { color: var(--muted); }
 
-    /* ─── CARD HEADER ─── */
-    .card-header {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 16px;
-      padding: 24px 28px;
-      cursor: pointer;
-      user-select: none;
-      transition: background 0.2s;
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font: inherit; font-size: .8rem; font-weight: 500; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 12px; cursor: pointer; transition: color .2s, border-color .2s, background .2s;
     }
+    .chip:hover { color: var(--heading); border-color: var(--accent); }
+    .chip.active { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+    .chip-count { font-family:'JetBrains Mono',monospace; font-size:.68rem; margin-left:6px; opacity:.7; }
 
-    .card-header:hover { background: var(--surface); }
-
-    .card-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--accent);
-      margin-bottom: 6px;
+    .list {
+      list-style: none; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+      padding: 2px 4px 2px 2px; margin-right: -4px;
+      scrollbar-width: thin;
     }
-
-    .card-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.35rem; color: var(--heading);
-      letter-spacing: -0.01em; line-height: 1.25;
+    .list li { list-style: none; }
+    .item {
+      width: 100%; text-align: left; font: inherit; cursor: pointer;
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border); border-left: 3px solid transparent; border-radius: 12px;
+      padding: 12px 14px; display: block; transition: border-color .2s, background .2s, transform .2s;
     }
-
-    .card-date {
-      font-size: 0.82rem; color: var(--muted);
-      font-weight: 400; margin-top: 4px;
+    .item:hover { border-color: var(--accent); transform: translateX(2px); }
+    .item.active {
+      border-color: var(--accent); border-left-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 9%, var(--card));
     }
+    .item-meta { display:block; font-family:'JetBrains Mono',monospace; font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:3px; }
+    .item-title { display:block; font-family:'DM Serif Display',serif; font-size:1.02rem; line-height:1.25; color:var(--heading); }
+    .item-date { display:block; font-size:.76rem; color:var(--muted); margin-top:3px; }
+    .empty { color: var(--muted); font-size: .9rem; padding: 12px 4px; display: none; }
 
-    .card-toggle {
-      width: 36px; height: 36px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.85rem; color: var(--muted);
-      transition: all 0.3s;
-      flex-shrink: 0;
+    /* ─── VIEWER ─── */
+    .viewer {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      min-height: 520px; overflow: hidden;
+      box-shadow: 0 10px 40px color-mix(in srgb, var(--accent2) 8%, transparent);
     }
-
-    .project-card.open .card-toggle {
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
-      border-color: var(--accent); color: var(--accent);
-      transform: rotate(45deg);
+    .viewer-head {
+      padding: 28px 32px 0;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent), color-mix(in srgb, var(--accent2) 10%, transparent));
+      border-bottom: 1px solid var(--border);
     }
-
-    /* ─── CARD BODY ─── */
-    .card-body {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.45s cubic-bezier(0.22,1,0.36,1);
+    .v-top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+    .v-meta { font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+    .v-title { font-family:'DM Serif Display',serif; font-size:clamp(1.6rem,3vw,2.3rem); line-height:1.12; letter-spacing:-.02em; color:var(--heading); }
+    .v-date { color: var(--muted); font-size:.9rem; margin-top:8px; }
+    .v-nav { display:flex; gap:8px; flex-shrink:0; }
+    .nav-btn {
+      width:38px; height:38px; border-radius:10px; cursor:pointer; font-size:1rem;
+      background: var(--surface); color: var(--text); border:1px solid var(--border); transition: all .2s;
     }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .v-count { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--muted); text-align:right; margin-top:6px; letter-spacing:.06em; }
 
-    .project-card.open .card-body { grid-template-rows: 1fr; }
-
-    .card-body-inner {
-      overflow: hidden;
+    .tabs { display:flex; gap:4px; margin-top:22px; }
+    .tab {
+      font: inherit; font-size:.88rem; font-weight:500; color: var(--muted); cursor:pointer;
+      background: none; border: none; border-bottom: 2px solid transparent;
+      padding: 10px 16px; margin-bottom:-1px; transition: color .2s, border-color .2s;
     }
+    .tab:hover { color: var(--heading); }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tabs.single { display:none; }
+    .viewer-head.no-tabs { padding-bottom: 24px; }
 
-    .card-body-content {
-      padding: 0 28px 32px;
-      border-top: 1px solid var(--border);
-    }
+    .panel { padding: 8px 32px 36px; animation: fade .35s ease both; }
+    @keyframes fade { from { opacity:0; transform: translateY(8px);} to { opacity:1; transform:none; } }
 
-    .card-body-content p,
-    .card-body-content li {
+    .panel p,
+    .panel li {
       font-size: 0.95rem; color: var(--text); line-height: 1.75;
     }
 
-    .card-body-content p { margin: 18px 0 0; }
+    .panel p { margin: 18px 0 0; }
 
-    .card-body-content ul {
+    .panel ul {
       margin: 16px 0 0 0; padding-left: 0; list-style: none;
       display: flex; flex-direction: column; gap: 8px;
     }
 
-    .card-body-content li {
+    .panel li {
       display: flex; gap: 10px; align-items: flex-start;
     }
 
-    .card-body-content li::before {
+    .panel li::before {
       content: "—";
       color: var(--accent); flex-shrink: 0; margin-top: 1px;
       font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
@@ -263,33 +246,42 @@
 
     .card-link:hover { border-color: var(--accent); }
 
+    .panel a:not(.card-link) {
+      color: var(--accent); text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .panel a:not(.card-link):hover { border-color: var(--accent); }
+
     /* ─── IMAGE GRID ─── */
-    .img-grid {
+    .img-grid, .media-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px; margin-top: 24px;
     }
 
-    .img-block {
+    .img-block, .media-item {
       border-radius: 10px; overflow: hidden;
       border: 1px solid var(--border);
       background: var(--surface);
     }
 
-    .img-block img {
+    .img-block img, .media-item img {
       width: 100%; aspect-ratio: 4/3;
       object-fit: cover; display: block;
       transition: transform 0.4s var(--transition);
     }
 
-    .img-block:hover img { transform: scale(1.04); }
+    .img-block:hover img, .media-item:hover img { transform: scale(1.04); }
 
-    .img-caption {
-      padding: 8px 12px;
+    .img-caption, .media-caption {
+      padding: 8px 12px; margin: 0;
       font-size: 0.75rem; color: var(--muted);
       font-family: 'JetBrains Mono', monospace;
       letter-spacing: 0.03em;
     }
+
+    .panel .media-caption { font-size: 0.75rem; color: var(--muted); }
 
     /* ─── EMBED SECTION ─── */
     .embed-wrap {
@@ -312,6 +304,8 @@
       border: none; background: var(--surface);
     }
 
+    .embed-wrap iframe + iframe { border-top: 1px solid var(--border); }
+
     /* ─── SECTION LABEL ─── */
     .body-section-label {
       font-family: 'JetBrains Mono', monospace;
@@ -320,41 +314,40 @@
       margin: 24px 0 12px;
     }
 
+    .panel p.body-section-label { margin: 24px 0 12px; font-size: 0.72rem; color: var(--muted); }
+
+    
+    .store { display: none; }
+
     /* ─── FOOTER ─── */
     footer {
-      position: relative; z-index: 1;
-      border-top: 1px solid var(--border);
-      padding: 28px clamp(20px, 5vw, 60px);
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.82rem; color: var(--muted);
+      position: relative; z-index: 1; border-top: 1px solid var(--border);
+      padding: 28px clamp(20px, 5vw, 60px); display:flex; justify-content:space-between; align-items:center;
+      font-size:.82rem; color: var(--muted);
     }
-
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a {
-      color: var(--muted); text-decoration: none; transition: color 0.2s;
-    }
+    .footer-links { display:flex; gap:20px; }
+    .footer-links a { color: var(--muted); text-decoration:none; transition: color .2s; }
     .footer-links a:hover { color: var(--accent); }
 
-    /* ─── ANIMATIONS ─── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    @media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto;} .panel{animation:none;} }
 
     /* ─── RESPONSIVE ─── */
-    @media (max-width: 480px) {
-      .nav-links { display: none; }
-      .card-header { padding: 18px 20px; }
-      .card-body-content { padding: 0 20px 24px; }
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; gap: 16px; }
+      .sidebar { position: static; max-height: none; }
+      .list { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; margin-right: 0; }
+      .list li { flex: 0 0 240px; }
+      .item:hover { transform: none; }
+      .viewer-head { padding: 22px 20px 0; }
+      .panel { padding: 8px 20px 28px; }
     }
+    @media (max-width: 480px) { .nav-links { display:none; } }
   </style>
 </head>
 <body>
-
   <div class="bg-grid"></div>
   <div class="bg-glow"></div>
 
-  <!-- NAVBAR -->
   <nav>
     <a href="index.html" class="nav-logo">Helena Sieh</a>
     <ul class="nav-links">
@@ -366,700 +359,725 @@
     <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle theme">☀️</button>
   </nav>
 
-  <!-- PAGE HEADER -->
   <div class="page-header">
-    <p class="page-eyebrow">// Portfolio</p>
-    <h1 class="page-title">My <em>Projects.</em></h1>
-    <p class="page-subtitle">Research, engineering, and internship work — click any card to expand.</p>
+    <div>
+      <p class="page-eyebrow">// Portfolio</p>
+      <h1 class="page-title">My <em>Projects.</em></h1>
+    </div>
+    <p class="page-subtitle">Research, engineering, and internship work. Pick a project to explore.</p>
   </div>
 
-  <!-- PROJECTS -->
-  <main>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Project list">
+      <input class="search" id="search" type="search" placeholder="Search projects…" aria-label="Search projects">
+      <div class="chips" id="chips" role="group" aria-label="Filter projects by type">
+        <button class="chip active" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="research" aria-pressed="false">Research</button>
+        <button class="chip" data-filter="team" aria-pressed="false">Teams</button>
+        <button class="chip" data-filter="course" aria-pressed="false">Courses</button>
+        <button class="chip" data-filter="internship" aria-pressed="false">Internship</button>
+        <button class="chip" data-filter="hs" aria-pressed="false">High School</button>
+      </div>
+      <ul class="list" id="list"></ul>
+      <p class="empty" id="empty">No projects match.</p>
+    </aside>
 
-     <!-- ── Project 0: ROB 330 ── -->
-  <div class="project-card" data-index="0">
-    <div class="card-header" onclick="toggleCard(this)">
-      <div>
-        <p class="card-meta">Software</p>
-        <h2 class="card-title">Autonomous Maze Exploration &amp; 3DGS SLAM (ROB 330)</h2>
-        <p class="card-date">Fall 2026</p>
-      </div>
-      <div class="card-toggle">+</div>
-    </div>
-    <div class="card-body">
-      <div class="card-body-inner">
-        <div class="card-body-content">
-          <p>
-            Team project building an end-to-end ROS 2 navigation stack on a physical MBot: localization, mapping, path planning, and autonomous exploration in a real-world maze, plus visual SLAM with 3D Gaussian splatting.
-          </p>
-          <p class="body-section-label">Contributions</p>
-          <ul>
-            <li>Implemented A* path planning with an obstacle-distance grid and line-of-sight waypoint pruning, so the robot keeps a safe distance from walls.</li>
-            <li>Built frontier-based exploration: BFS frontier detection, clustering, and centroid goal selection let the robot pick its own goals in unknown space.</li>
-            <li>Implemented Monte Carlo localization (particle filter), 2D occupancy-grid mapping, and closed-loop PID waypoint following.</li>
-            <li>Implemented Gaussian-splatting SLAM with localization and navigation on the MBot (visual/semantic SLAM).</li>
-            <li>Traced odometry drift to wheel slip using rosbags in RViz and Foxglove.</li>
-          </ul>
-  
-          <p class="body-section-label">Demo Video</p>
-          <div class="embed-wrap">
-            <div class="embed-label">▶ A* Planner and Autonomous Maze Exploration</div>
-            <iframe src="https://drive.google.com/file/d/1LrwBpVJuPTJC6L8PfudfugnRoMalP791/preview" height="400" allow="autoplay"></iframe>
-            <iframe src="https://drive.google.com/file/d/1gIkqo6e34ZCYHApGQxIDogxLGCtOhFkn/preview" height="400" allow="autoplay"></iframe>
+    <section class="viewer" id="viewer" aria-live="polite">
+      <div class="viewer-head" id="vhead">
+        <div class="v-top">
+          <div>
+            <p class="v-meta" id="vMeta"></p>
+            <h2 class="v-title" id="vTitle"></h2>
+            <p class="v-date" id="vDate"></p>
           </div>
-          <p>MBot autonomously exploring and navigating a real-world lab maze. Visualized in Foxglove with the planned path.</p>
+          <div>
+            <div class="v-nav">
+              <button class="nav-btn" id="prev" aria-label="Previous project">←</button>
+              <button class="nav-btn" id="next" aria-label="Next project">→</button>
+            </div>
+            <p class="v-count" id="vCount"></p>
+          </div>
         </div>
+        <div class="tabs" id="tabs" role="tablist"></div>
       </div>
-    </div>
+      <div id="panel" class="panel"></div>
+    </section>
   </div>
 
-
-
-  <!-- ── Project 1: ROB 498 ── -->
-  <div class="project-card" data-index="1">
-    <div class="card-header" onclick="toggleCard(this)">
-      <div>
-        <p class="card-meta">Perception</p>
-        <h2 class="card-title">3D Perception &amp; Robot Collision Checking (ROB 498)</h2>
-        <p class="card-date">Fall 2026</p>
-      </div>
-      <div class="card-toggle">+</div>
-    </div>
-    <div class="card-body">
-      <div class="card-body-inner">
-        <div class="card-body-content">
-          <p>
-            Course lab comparing 3D scene representations as collision checkers for a robot: semantic segmentation of a sensor point cloud, 3D Gaussian splatting, a feed-forward 3D foundation model (VGGT), and a TSDF baseline, all tested on the same ScanNet++ room.
-          </p>
-  
-          <p class="body-section-label">Contributions</p>
-          <ul>
-            <li>Trained a MinkowskiNet-style sparse U-Net (spconv) for 3D semantic segmentation, fit 3D Gaussian splats from 195 posed images, and ran the pretrained VGGT model with scale alignment to the ground truth.</li>
-            <li>Built one collision query per representation ("is anything within the robot's radius?") and scored them on 2,000 robot positions with a safety-weighted cost that counts a missed obstacle as 10× worse than a false alarm.</li>
-            <li>Found that the most photorealistic model (3DGS, 24.7 dB PSNR) marked 93% of free space as blocked, while segmentation had the lowest collision cost and the TSDF was the cheapest to build (2 s).</li>
-            <li>Takeaway: how good a scene looks does not predict how safely a robot can plan through it.</li>
-          </ul>
-  
-          <p class="body-section-label">Results</p>
-          <img src="rob498_collision_check_chart.png"
-               alt="Bar chart of missed-obstacle and false-alarm rates for segmentation, 3DGS, VGGT and TSDF"
-               style="width:100%; max-width:600px; display:block; margin:0 auto;">
-          <p>3DGS never misses an obstacle, but only because it calls 93% of free space blocked. Segmentation gives the best balance of the two errors.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-    <!-- ── Project 2: RoboCup shared field map ── -->
-    <div class="project-card" data-index="2">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta">Software</p>
-          <h2 class="card-title">Multi-Robot Shared Field Map (RoboCup)</h2>
-          <p class="card-date">2026 – Present</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p>
-              A ROS 2 node that merges what two humanoid soccer robots each detect (ball, teammate, opponent) into one shared map of the field, so the pair can plan together.
-            </p>
-            <p class="body-section-label">Contributions</p>
-            <ul>
-              <li>Built the ROS 2 shared-map node using ROMAN/CLIPPER graph-based data association to correct drift between robots and resolve field-symmetry ambiguity.</li>
-              <li>Benchmarked against a nearest-neighbor baseline in MuJoCo, raising field coverage from 44% (single-robot view) to 75% across 1,000 simulated trials.</li>
-              <li>Profiled the on-robot vision pipeline (RealSense D435i on a Jetson Orin NX) and found a ~5x inference bottleneck: 15.6 Hz camera input vs. 3.2 Hz detector output.</li>
-            </ul>
-    
-            <p class="body-section-label">Demo Video</p>
-            <div class="embed-wrap">
-              <div class="embed-label">▶ Shared Field Map</div>
-              <iframe src="https://drive.google.com/file/d/1UvZu4s0R8WHm4J2w0L-YxOS4O8iYIVpy/preview" height="400" allow="autoplay"></iframe>
-            </div>
-            <p>Two simulated humanoids building a shared map of the field. Simulated humanoid models, not the 2027 Wolverbot competition robot.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- ── Project 3: RoboCup tactical strategy ── -->
-    <div class="project-card" data-index="3">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta">AI &amp; Strategy</p>
-          <h2 class="card-title">Tactical Strategy: Humanoid Soccer (RoboCup)</h2>
-          <p class="card-date">Jan 2026 – Present</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p>
-              Tactical Strategy Subteam Lead for the Michigan Wolverbot Kickers (RoboCup humanoid soccer). We train and test the strategy that decides how our robots position, pass, and switch between attack and defense as a team.
-            </p>
-            <p class="body-section-label">Contributions</p>
-            <ul>
-              <li>Trained PPO policies in NVIDIA Isaac Lab on 14,718 FC Barcelona player-triad records (StatsBomb 360), paired with a behavior-tree strategy layer (Dynamic Stack Decider) for formations and attack/defense transitions.</li>
-              <li>Built a ROS 2 match-referee package and headless batch-testing harness; our strategy won 89% of 66 simulated games against an untuned baseline team.</li>
-              <li>Migrated the multi-agent training environment from Webots to NVIDIA Isaac Lab.</li>
-              <li>Diagnosed a silent communication failure in an inherited 80+ package ROS 2 stack and engineered upstream fixes.</li>
-              <li>Lead a subteam, including onboarding and project management.</li>
-            </ul>
-    
-            <p class="body-section-label">Demo Video</p>
-            <div class="embed-wrap">
-              <div class="embed-label">▶ Strategy Demonstration</div>
-              <iframe src="https://drive.google.com/file/d/1HyTUw8yIxkKpx6703U09FTAcXFDTOw5_/preview" height="400" allow="autoplay"></iframe>
-            </div>
-            <p>MuJoCo simulation: 5-minute 2v2 humanoid soccer match, final score 1–0. Red team: PPO-trained policies (trained in Isaac Lab on FC Barcelona tactical data) handling role switching, positioning, and shot selection. Blue team: untuned Bit-Bots (open source). Training and evaluation setup by HS for Michigan Wolverbot Kickers. Simulated humanoid models, not the 2027 Wolverbot competition robot.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-
-    <!-- ── Project 0: HRI Paper ── -->
-    <div class="project-card" data-index="0">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta"> Human-Robot Interaction · Research </p>
-          <h2 class="card-title"> Title withheld per double-blind review policy </h2>
-          <p class="card-date">November 2026 – Present</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p>
-              <!-- Research investigating facial action unit detection as a signal for real-time user state estimation in HRI scenarios. -->
-            </p>
-            <!-- <p class="body-section-label">Contributions</p> -->
-            <!-- <ul> -->
-              <!-- <li>Deployed MediaPipe + OpenFace 2.0 pipeline for real-time facial action unit detection</li>
-              <li>Secondary analysis on 3,900+ facial detections previous user study</li> -->
-            <!-- </ul> -->
-
-            <p>
-              First-author paper under review. Details withheld per double-blind review policy.
-            </p>
-
-            <!-- <p class="body-section-label">Media</p>
-            <div class="img-grid">
-              <div class="img-block">
-                <img src="https://github.com/user-attachments/assets/59caac8c-e485-4115-b980-16ed2094ae46" alt="Robot projecting avatar">
-                <div class="img-caption">Robot projecting virtual avatar</div>
-              </div>
-              <div class="img-block">
-                <img src="https://i.postimg.cc/pTV0vjMt/Screenshot-2025-09-22-at-10-52-08-PM.png" alt="Point cloud reconstruction">
-                <div class="img-caption">Point Cloud Reconstruction</div>
-              </div> -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-
-    <!-- ── Project 0: AI Agent ── -->
-    <!-- <div class="project-card" data-index="0">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta"> Reinforcement Learning · Club </p>
-          <h2 class="card-title"> AI Soccer Strategy Agent</h2>
-          <p class="card-date">April 2026 – Present</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p>
-              Developing a multi-agent reinforcement learning system that learns FC Barcelona's soccer tactics from 536,000+ real match events and trains AI agents to play 5v5 soccer through self-play, with integration into a ROS2 humanoid robot simulation.
-            </p>
-            <p class="body-section-label">Contributions</p>
-            <ul>
-              <li>Training a behavioral cloning model on 536k+ real soccer events achieving 92.5% accuracy replicating FC Barcelona tactics</li>
-              <li>Built a multi-agent self-play RL environment (PPO) where 5v5 agent teams learn passing and positioning through competition.</li>
-              <li>Integrating strategy AI with ROS2/Webots humanoid robot simulation using MoveIt motion planning and custom URDF configuration.</li>
-              <li>Collected professional match data from Barcelona, PSG and Bayern Munich via StatsBomb API.</li>
-            </ul>
-
-            <p class="body-section-label">Demo Video</p>
-            <div class="embed-wrap">
-              <div class="embed-label">▶ Strategy Demonstration</div> 
-              <iframe src="https://drive.google.com/file/d/1HyTUw8yIxkKpx6703U09FTAcXFDTOw5_/preview" height="400" allow="autoplay"></iframe>
-            </div>
-            <p>MuJoCo simulation: 5-minute 2v2 humanoid soccer match, final score 1–0. Red team: PPO-trained policies (trained in Isaac Lab on FC Barcelona tactical data) handling role switching, positioning, and shot selection. Blue team: untuned Bitbot (open source). Training and evaluation setup by HS for Michigan Wolverbot Kickers. Simulated humanoid models, not the 2027 Wolverbot competition robot.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div> -->
-    
-
-    <!-- ── Project 1: Tour Guide Robot ── -->
-    <!-- <div class="project-card" data-index="0">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta">Human-Robot Interaction · Research</p>
-          <h2 class="card-title">Tour Guide Robot</h2>
-          <p class="card-date">May 2025 – Present</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p>
-              Study investigating the effects of a mixed-agent team on user satisfaction and learning performance
-              in robot-guided tour scenarios. Introduces a novel metric, "Following," based on observable human behaviors.
-            </p>
-            <p class="body-section-label">Contributions</p>
-            <ul>
-              <li>Hands-on experience with Toyota HSR in ROS Noetic framework.</li>
-              <li>ArUco marker detection with OpenCV 3.0 and PID control for head alignment.</li>
-              <li>Angle of rotation measurement to quantify "Following" behavior.</li>
-              <li>Human pose &amp; facial expression tracking with OpenPose and MediaPipe.</li>
-              <li>User experiment design and data analysis.</li>
-            </ul>
-
-            <p class="body-section-label">Media</p>
-            <div class="img-grid">
-              <div class="img-block">
-                <img src="https://github.com/user-attachments/assets/59caac8c-e485-4115-b980-16ed2094ae46" alt="Robot projecting avatar">
-                <div class="img-caption">Robot projecting virtual avatar</div>
-              </div>
-              <div class="img-block">
-                <img src="https://i.postimg.cc/pTV0vjMt/Screenshot-2025-09-22-at-10-52-08-PM.png" alt="Point cloud reconstruction">
-                <div class="img-caption">Point Cloud Reconstruction</div>
-              </div>
-            </div>
-
-            <p class="body-section-label">Demo Video</p>
-            <div class="embed-wrap">
-              <div class="embed-label">▶ Robot Tour Guide Demo</div> 
-              <iframe src="https://drive.google.com/file/d/1cIRN7EqfuaCS5eBqZjPaujcDcbuMu6Em/preview" height="400" allow="autoplay"></iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div> -->
-    <div class="project-card" data-index="4">
-    <div class="card-header" onclick="toggleCard(this)">
-      <div>
-        <p class="card-meta">Human-Robot Interaction · Research</p>
-        <h2 class="card-title">Mixed-Agent Tour Guide Robot (MAVRIC Lab)</h2>
-        <p class="card-date">Sept 2024 – Present</p>
-      </div>
-      <div class="card-toggle">+</div>
-    </div>
-    <div class="card-body">
-      <div class="card-body-inner">
-        <div class="card-body-content">
-          <p>
-            Study investigating the effects of a mixed-agent team (a physical robot paired with a projected virtual agent) on user satisfaction and learning performance in robot-guided tour scenarios. Introduces a novel metric, "Following," based on observable human behaviors. Published at IROS 2026.
-          </p>
-          <p class="body-section-label">Contributions</p>
-          <ul>
-            <li>Deployed and debugged dialogue, navigation, and interactive screens on a Toyota HSR (ROS Noetic); integrated and calibrated an RGB-D camera and LiDAR on a Jetson Orin and validated visual SLAM in Isaac Sim.</li>
-            <li>Programmed a C++ state machine with closed-loop PID control and ArUco marker detection (OpenCV) to keep the participant centered in the camera view; measured angle of rotation to quantify "Following" behavior.</li>
-            <li>Tracked human pose and facial expression with OpenPose and MediaPipe.</li>
-            <li>Built a Docker rosbag pipeline synchronizing audio, RGB video, LiDAR, and IMU streams for post-hoc analysis of participant engagement.</li>
-            <li>Helped draft study scripts and protocol, facilitated 25 of 30 sessions under participant-PII procedures, and analyzed survey, sensor, and interview data from the 30-person study with mixed-effects ANOVA (SPSS).</li>
-            <li>Received an IEEE IES Students and Young Professionals Paper Assistance award (1 of 15 globally) to present at IROS 2026.</li>
-          </ul>
-          <p>Additional ongoing work in this lab is withheld due to double-blind review.</p>
-  
-          <p class="body-section-label">Media</p>
-          <div class="img-grid">
-            <div class="img-block">
-              <img src="https://github.com/user-attachments/assets/59caac8c-e485-4115-b980-16ed2094ae46" alt="Robot projecting avatar">
-              <div class="img-caption">Robot projecting virtual avatar</div>
-            </div>
-            <div class="img-block">
-              <img src="https://i.postimg.cc/pTV0vjMt/Screenshot-2025-09-22-at-10-52-08-PM.png" alt="Point cloud reconstruction">
-              <div class="img-caption">Point Cloud Reconstruction</div>
-            </div>
-          </div>
-  
-          <p class="body-section-label">Demo Video</p>
-          <div class="embed-wrap">
-            <div class="embed-label">▶ Robot Tour Guide Demo</div>
-            <iframe src="https://drive.google.com/file/d/1cIRN7EqfuaCS5eBqZjPaujcDcbuMu6Em/preview" height="400" allow="autoplay"></iframe>
-          </div>
-  
-          <p class="body-section-label">Paper Video</p>
-          <div class="embed-wrap">
-            <div class="embed-label">▶ IROS 2026: Mixed-Agent Museum Tour Guide</div>
-            <iframe src="https://www.youtube.com/embed/EX94xZ72JVo" height="400" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-          </div>
-          <p>
-            Video for our IROS 2026 paper, <em>Mixed-Agent Museum Tour Guide Design Improves Gendered Learning Outcomes and Visitor Preferences</em>.
-            <a href="https://www.linkedin.com/posts/university-of-michigan-robotics_mixed-agent-museum-tour-guide-design-improves-activity-7508257682168963072-9ftg" target="_blank" rel="noopener">See the University of Michigan Robotics post on LinkedIn.</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-    <!-- ── Project 2: VPT ── -->
-    <div class="project-card" data-index="1">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta">Computer Vision · SLAM</p>
-          <h2 class="card-title">Extracting Human Visual Perspective</h2>
-          <p class="card-date">Sept 2024 – May 2025</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p>
-              A multi-modal human VPT extraction algorithm using VSLAM and RGB-D data.
-              Estimates gaze direction and head pose to understand human perspective in real time.
-              Validated in simulated and real-world settings.
-            </p>
-
-            <p class="body-section-label">Visualization</p>
-            <div class="img-grid">
-              <div class="img-block">
-                <a href="https://ibb.co/JjS27991" target="_blank">
-                  <img src="https://i.ibb.co/yFx5yrr9/Screenshot-2025-08-22-at-7-55-56-PM.png" alt="VPT Estimation Algorithm">
-                </a>
-                <div class="img-caption">VPT Estimation Algorithm</div>
-              </div>
-            </div>
-
-            <p class="body-section-label">UROP Poster</p>
-            <div class="embed-wrap">
-              <div class="embed-label">📄 Spring Symposium Poster (PDF)</div>
-              <iframe src="HS_2425_UROP_Poster.pdf" height="600"></iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Project 3: ARV ── -->
-    <div class="project-card" data-index="2">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta">Autonomous Navigation · Sensor Fusion</p>
-          <h2 class="card-title">Sensor &amp; Navigation Engineer</h2>
-          <p class="card-date">Sept 2024 – May 2025</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p>
-              <a href="https://www.umarv.com/" target="_blank" class="card-link">Autonomous Robotic Vehicle</a>
-              — Ann Arbor, MI. Working on sensor fusion systems and autonomous navigation algorithms for competitive robotics applications.
-            </p>
-            <p class="body-section-label">Contributions</p>
-            <ul>
-              <li>Built context-aware sensor fusion pipeline switching between lane-following and no-man's land modes based on environment</li>
-              <li>Implemented GNSS + ZED2i fusion with Kalman Filter tuning for precise robot positioning in lane-following mode</li>
-              <li>Developed lat/lon-to-map coordinate conversion transforming GNSS data into local robot coordinate frame</li>
-              <li>Processed LiDAR PointCloud2 data and generated occupancy grids for obstacle detection in no-man's land</li>
-              <li>Authored ROS launch scripts automating sensor initialization and configuration across uBlox GPS, ZED2i camera, and Velodyne VLP-16 LiDAR</li>
-              <li>Diagnosed and resolved a previously undiagnosed sensor fusion failure that had limited competition performance</li>
-              <li>Co-authored Michigan's best year-on-year IGVC result and National Design Report Finalist recognition (2025)</li>
-              <mem>View <a href="http://www.igvc.org/design/2025/18.pdf" target="_blank" class="card-link">Design Report</a></mem>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Project : ROB 320 (Robot Operating Systems) ── -->
-    <div class="project-card" data-index="2">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta">Robot Middleware · Networking · Kinematics</p>
-          <h2 class="card-title">Robot Operating Systems in C++</h2>
-          <p class="card-date">Winter 2026</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p> 
-              Five projects from Robot Operating Systems (ROB 320) at Michigan, building the software layers of a robot from scratch in C++: from keyboard teleoperation and TCP sensor streaming on a physical MBot to a ROS-style publish/subscribe middleware and kinematics solvers for a robot arm.
-            </p>
-            <ul>
-              <li>Teleop Keyboard: built a command-line keyboard teleoperation interface for the MBot Omni, using named pipes (FIFOs) to parse key input and a driver program to forward drive commands to the control board over USB.</li>
-              <li>Click to Drive: wrote MBot and LiDAR driver programs that host TCP socket servers, streaming live laser range (RPLIDAR A1) and odometry data to a remote GUI over Wi-Fi and receiving position commands back.</li>
-              <li>Robot Interprocess eXchange (RIX): implemented a full publish/subscribe system (Node, Publisher, Subscriber, and Mediator classes) for asynchronous message streaming between nodes via topics.</li>
-              <li>Forward Kinematics: developed a coordinate-frame transformation library that parses a JSON robot description (JRDF, equivalent to URDF) and represents link and joint relationships as 3D homogeneous transforms using Eigen.</li>
-              <li>Inverse Kinematics: implemented a Gauss-Newton inverse kinematics solver for a serial-chain robot, computing the geometric Jacobian and iterating with its Moore-Penrose pseudoinverse.</li>
-            </ul>
-
-            <p class="body-section-label">Media</p>
-            <div class="media-grid">
-              <div class="media-item">
-                <img src="forward_kinematics.png" alt="Click to Drive GUI showing live LiDAR and odometry">
-                <p class="media-caption">Forward Kinematics</p>
-              </div>
-              <div class="media-item">
-                <img src="inverse_kinematics.png" alt="Forward kinematics visualization of the robot arm">
-                <p class="media-caption">Inverse Kinematics</p>
-              </div>
-            </div>
-
-            <p class="body-section-label">Click to Drive Demo</p>
-            <div class="embed-wrap">
-              <div class="embed-label">▶ Click to Drive Demo</div> 
-              <iframe src="https://drive.google.com/file/d/1oqbRiV8SvDKO9LbilTiHVXMh3R_q4KB3/preview" height="400" allow="autoplay"></iframe>
-            </div>
-      
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Project : ROB 102 (Introduction to AI and Programming) ── -->
-    <div class="project-card" data-index="3">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta">Autonomous Navigation · Path Planning · Computer Vision</p>
-          <h2 class="card-title">Autonomous Navigation &amp; Vision on the MBot</h2>
-          <p class="card-date">Fall 2024</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p>
-              Four projects from Introduction to AI and Programming (ROB 102) at Michigan, programming a physical MBot in C++: from LiDAR-based wall following and bug navigation to breadth-first search path planning on a SLAM map and a vision-guided robot tour guide.
-            </p>
-            <ul>
-              <li>Wall Follower: programmed the MBot to drive square and star patterns, follow a person in 1D and 2D, and follow walls in real time using LiDAR.</li>
-              <li>Bug Navigation: designed a finite state machine that drives the robot to a goal position while navigating around obstacles.</li>
-              <li>Path Planning: implemented a grid graph and breadth-first search (BFS), then planned and drove paths on a graph initialized from the robot's SLAM map.</li>
-              <li>Robot Tour Guide: trained a computer vision model to recognize handwritten digits and used the BFS planner to route the robot between the recognized digits.</li>
-            </ul>
-
-            <p class="body-section-label">Wall Follower Demos</p>
-            <ul>
-              <li><a href="https://drive.google.com/file/d/1tMW7yRODxny66sLa-o42Muot1w4mKYjA/view?usp=sharing" target="_blank" rel="noopener">Drive Square Demo</a></li>
-              <li><a href="https://drive.google.com/file/d/1LWufWUzry9QBVPiw17irv8JxUTdeV4BC/view?usp=sharing" target="_blank" rel="noopener">Follow Me 1D Demo</a></li>
-              <li><a href="https://drive.google.com/file/d/1qEvuWSZ3VkWlhqoXxU7Be2pLKbptl9lT/view?usp=sharing" target="_blank" rel="noopener">Drive Star Demo</a></li>
-              <li><a href="https://drive.google.com/file/d/1-6NgjZ3PY8BDyGQ-sMeC_WCJ1zHDHbSd/view?usp=drive_link" target="_blank" rel="noopener">Follow Me 2D Demo</a></li>
-              <li><a href="https://drive.google.com/file/d/1SdfmCH3lXhFtj_JmQFho2R_S6ZB3bOaO/view?usp=sharing" target="_blank" rel="noopener">Wall Follower Demo</a></li>
-            </ul>
-
-            <p class="body-section-label">Bug Navigation Demos</p>
-            <ul>
-              <li><a href="https://drive.google.com/file/d/1KOR-LOGgDojt7m0uWE1eUbCL8nmE_8x8/view?usp=sharing" target="_blank" rel="noopener">Robot Hits the Spot Demo</a></li>
-              <li><a href="https://drive.google.com/file/d/1i5BkDj3tiplTPPgzpDKMhSkoJJNv6JMl/view?usp=sharing" target="_blank" rel="noopener">Bug Navigation Demo</a></li>
-            </ul>
-
-            <p class="body-section-label">Path Planning Demo</p>
-            <ul>
-              <li><a href="https://drive.google.com/file/d/1tD7yXpeFWob6sUvJ4zE0w73oueQjRw0V/view?usp=sharing" target="_blank" rel="noopener">Path Planning Demo</a></li>
-            </ul>
-
-            <p class="body-section-label">Robot Tour Guide Demo</p>
-            <div class="embed-wrap">
-              <div class="embed-label">▶ Robot Tour Guide Demo</div>
-              <iframe src="https://drive.google.com/file/d/1gf1H_tfLxHGF21J3EhD4G1wFY3L273W7/preview" height="400" allow="autoplay"></iframe>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Project 0: AI Agent ── -->
-    <div class="project-card" data-index="0">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta"> Software · Club </p>
-          <h2 class="card-title"> FIRST Software Member</h2>
-          <p class="card-date"> 2022 – Apr 2023</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p>
-              Software Member of FRC team 'Iobotics (2438).
-            </p>
-            <p class="body-section-label">Contributions</p>
-            <ul>
-              <li>Led development of autonomous balancing software and object detection using AprilTags for localization. </li>
-              <li>Received FIRST Innovation in Control Award for "innovative use of computer vision modeled in AI" — competing against 37 teams including 13 from Asia.</li>
-              <li>FRC Member of 5-person pit crew: tested, troubleshot, and solved mechanical, electrical, and software issues under competition pressure.</li>
-            </ul>
-
-            <p class="body-section-label">Demo Video</p>
-            <div class="embed-wrap">
-              <div class="embed-label">▶ Autonomous Robot Demonstration</div> 
-              <iframe src="https://drive.google.com/file/d/1D9FHouV4oqFB61mmQsDZqVOsVpxIHamN/preview" height="400" allow="autoplay"></iframe>
-            </div>
-            <p>Our robot (2438 in the middle) performing and earning full points in autonomous section of FRC Hawaii Regionals in 2023.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Project 1: Robotics Drone ── -->
-    <div class="project-card" data-index="0">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta">Full stack</p>
-          <h2 class="card-title">Building a Quadcopter</h2>
-          <p class="card-date">Jan - May, 2023</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p>
-              Designed custom quadcopter!
-
-            </p>
-            <p class="body-section-label">Contributions</p>
-            <ul>
-              <li>Designed mechanism to release a paper airplane glider via transmitter radio.</li>
-              <li>Integrated and programmed an off-the-shelf flight controller, brushless motor, and wireless receiver.</li>
-            </ul>
-
-            <p class="body-section-label">Demo Video</p>
-            <div class="embed-wrap">
-              <div class="embed-label">▶ Drone Demo</div> 
-              <iframe src="https://drive.google.com/file/d/1imrVO8mPWDAw7VVMy9_JGWWaxElxnEG2/preview" height="400" allow="autoplay"></iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Project : ENGR 100 (Robotics & Mechanisms) ── -->
-    <div class="project-card" data-index="4">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta">Embedded Systems · Sensing · Closed-Loop Control</p>
-          <h2 class="card-title">Black Ice Detection &amp; Treatment Robot</h2>
-          <p class="card-date">Fall 2024</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p>
-              Team project from Robotics &amp; Mechanisms (ENGR 100) at Michigan: a fully autonomous mBot-based system that detects ice using thermal sensors and deploys salt through a closed-loop actuation mechanism to mitigate hazards.
-            </p>
-            <ul>
-              <li>Designed and built a closed-loop embedded sensing system using an Arduino Leonardo, IR sensors, and a thermal camera for real-time black ice detection.</li>
-              <li>Integrated detection and treatment into one automated system, where a sensor reading triggers salt deployment without human intervention.</li>
-              <li>Improved detection accuracy from 50% to 80% by iteratively testing and tuning the detection algorithm on the physical sensor system.</li>
-            </ul>
-
-            <p class="body-section-label">Demo Video</p>
-            <div class="embed-wrap">
-              <div class="embed-label">▶ Autonomous Ice Detection and Salt Deployment Robot</div>
-              <iframe src="https://drive.google.com/file/d/17ZlVzMXgGTChrUjP7URGmZwl4OO1bvt3/preview" height="400" allow="autoplay"></iframe>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Project 4: J&J Internship ── -->
-    <div class="project-card" data-index="3">
-      <div class="card-header" onclick="toggleCard(this)">
-        <div>
-          <p class="card-meta">Internship · MedTech R&D</p>
-          <h2 class="card-title">Haptic Interface Design Intern</h2>
-          <p class="card-date">June 2024 – August 2024</p>
-        </div>
-        <div class="card-toggle">+</div>
-      </div>
-      <div class="card-body">
-        <div class="card-body-inner">
-          <div class="card-body-content">
-            <p>
-              <a href="https://www.jnj.com/medtech" target="_blank" class="card-link">Johnson &amp; Johnson MedTech R&amp;D</a>
-              — Santa Clara, CA. Worked on <a href="https://www.jnjmedtech.com/en-US/products/robotics/ottava-robotic-surgical-system/" target="_blank" class="card-link"> OTTAVA's</a> haptic interface design for medical devices, improving ergonomics and user experience through mechanical engineering solutions.
-            </p>
-            <p class="body-section-label">Contributions</p>
-            <ul>
-              <li>Reduced device setup time by 50% by prototyping custom motor connectors and shaft fixtures.</li>
-              <li>Improved joint durability by 150% through mechanical testing and alloy screw replacement.</li>
-              <li>Developed custom motor mounts with integrated torque sensors for friction measurement, optimizing motor selection.</li>
-              <li>Collaborated with cross-functional teams on medical device prototyping and testing.</li>
-              <li>Conducted mechanical analysis and component validation for haptic feedback systems.</li>
-            </ul>
-
-            <p class="body-section-label">Presentation</p>
-            <div class="embed-wrap">
-              <div class="embed-label">📄 Final Presentation Slides (PDF)</div>
-              <iframe src="HS_jnj_final_presentation.pdf" height="600"></iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- FOOTER -->
   <footer>
     <span>© 2025 Helena Sieh</span>
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="contact.html">Contact</a>
-    </div>
+    <div class="footer-links"><a href="index.html">Home</a><a href="contact.html">Contact</a></div>
   </footer>
+
+  <!-- Project content store (read by the viewer; not displayed directly) -->
+  <div class="store" id="store">
+
+
+      <!-- ── ROB 330 ── -->
+      <div class="project-card" id="rob330" data-cat="course">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Software</p>
+            <h2 class="card-title">Autonomous Maze Exploration &amp; 3DGS SLAM (ROB 330)</h2>
+            <p class="card-date">Fall 2026</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                Team project building an end-to-end ROS 2 navigation stack on a physical MBot: localization, mapping, path planning, and autonomous exploration in a real-world maze, plus visual SLAM with 3D Gaussian splatting.
+              </p>
+              <p class="body-section-label">Contributions</p>
+              <ul>
+                <li>Implemented A* path planning with an obstacle-distance grid and line-of-sight waypoint pruning, so the robot keeps a safe distance from walls.</li>
+                <li>Built frontier-based exploration: BFS frontier detection, clustering, and centroid goal selection let the robot pick its own goals in unknown space.</li>
+                <li>Implemented Monte Carlo localization (particle filter), 2D occupancy-grid mapping, and closed-loop PID waypoint following.</li>
+                <li>Implemented Gaussian-splatting SLAM with localization and navigation on the MBot (visual/semantic SLAM).</li>
+                <li>Traced odometry drift to wheel slip using rosbags in RViz and Foxglove.</li>
+              </ul>
+
+              <p class="body-section-label">Demo Video</p>
+              <div class="embed-wrap">
+                <div class="embed-label">▶ A* Planner and Autonomous Maze Exploration</div>
+                <iframe src="https://drive.google.com/file/d/1LrwBpVJuPTJC6L8PfudfugnRoMalP791/preview" height="400" allow="autoplay" loading="lazy"></iframe>
+                <iframe src="https://drive.google.com/file/d/1gIkqo6e34ZCYHApGQxIDogxLGCtOhFkn/preview" height="400" allow="autoplay" loading="lazy"></iframe>
+              </div>
+              <p>MBot autonomously exploring and navigating a real-world lab maze. Visualized in Foxglove with the planned path.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ROB 498 ── -->
+      <div class="project-card" id="rob498" data-cat="course">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Perception</p>
+            <h2 class="card-title">3D Perception &amp; Robot Collision Checking (ROB 498)</h2>
+            <p class="card-date">Fall 2026</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                Course lab comparing 3D scene representations as collision checkers for a robot: semantic segmentation of a sensor point cloud, 3D Gaussian splatting, a feed-forward 3D foundation model (VGGT), and a TSDF baseline, all tested on the same ScanNet++ room.
+              </p>
+
+              <p class="body-section-label">Contributions</p>
+              <ul>
+                <li>Trained a MinkowskiNet-style sparse U-Net (spconv) for 3D semantic segmentation, fit 3D Gaussian splats from 195 posed images, and ran the pretrained VGGT model with scale alignment to the ground truth.</li>
+                <li>Built one collision query per representation ("is anything within the robot's radius?") and scored them on 2,000 robot positions with a safety-weighted cost that counts a missed obstacle as 10× worse than a false alarm.</li>
+                <li>Found that the most photorealistic model (3DGS, 24.7 dB PSNR) marked 93% of free space as blocked, while segmentation had the lowest collision cost and the TSDF was the cheapest to build (2 s).</li>
+                <li>Takeaway: how good a scene looks does not predict how safely a robot can plan through it.</li>
+              </ul>
+
+              <p class="body-section-label">Results</p>
+              <img src="rob498_collision_check_chart.png"
+                   alt="Bar chart of missed-obstacle and false-alarm rates for segmentation, 3DGS, VGGT and TSDF"
+                   style="width:100%; max-width:600px; display:block; margin:0 auto;">
+              <p>3DGS never misses an obstacle, but only because it calls 93% of free space blocked. Segmentation gives the best balance of the two errors.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RoboCup shared field map ── -->
+      <div class="project-card" id="robocup-map" data-cat="team">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Software</p>
+            <h2 class="card-title">Multi-Robot Shared Field Map (RoboCup)</h2>
+            <p class="card-date">2026 – Present</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                A ROS 2 node that merges what two humanoid soccer robots each detect (ball, teammate, opponent) into one shared map of the field, so the pair can plan together.
+              </p>
+              <p class="body-section-label">Contributions</p>
+              <ul>
+                <li>Built the ROS 2 shared-map node using ROMAN/CLIPPER graph-based data association to correct drift between robots and resolve field-symmetry ambiguity.</li>
+                <li>Benchmarked against a nearest-neighbor baseline in MuJoCo, raising field coverage from 44% (single-robot view) to 75% across 1,000 simulated trials.</li>
+                <li>Profiled the on-robot vision pipeline (RealSense D435i on a Jetson Orin NX) and found a ~5x inference bottleneck: 15.6 Hz camera input vs. 3.2 Hz detector output.</li>
+              </ul>
+
+              <p class="body-section-label">Demo Video</p>
+              <div class="embed-wrap">
+                <div class="embed-label">▶ Shared Field Map</div>
+                <iframe src="https://drive.google.com/file/d/1UvZu4s0R8WHm4J2w0L-YxOS4O8iYIVpy/preview" height="400" allow="autoplay" loading="lazy"></iframe>
+              </div>
+              <p>Two simulated humanoids building a shared map of the field. Simulated humanoid models, not the 2027 Wolverbot competition robot.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RoboCup tactical strategy ── -->
+      <div class="project-card" id="robocup-strategy" data-cat="team">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">AI &amp; Strategy</p>
+            <h2 class="card-title">Tactical Strategy: Humanoid Soccer (RoboCup)</h2>
+            <p class="card-date">Jan 2026 – Present</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                Tactical Strategy Subteam Lead for the Michigan Wolverbot Kickers (RoboCup humanoid soccer). We train and test the strategy that decides how our robots position, pass, and switch between attack and defense as a team.
+              </p>
+              <p class="body-section-label">Contributions</p>
+              <ul>
+                <li>Trained PPO policies in NVIDIA Isaac Lab on 14,718 FC Barcelona player-triad records (StatsBomb 360), paired with a behavior-tree strategy layer (Dynamic Stack Decider) for formations and attack/defense transitions.</li>
+                <li>Built a ROS 2 match-referee package and headless batch-testing harness; our strategy won 89% of 66 simulated games against an untuned baseline team.</li>
+                <li>Migrated the multi-agent training environment from Webots to NVIDIA Isaac Lab.</li>
+                <li>Diagnosed a silent communication failure in an inherited 80+ package ROS 2 stack and engineered upstream fixes.</li>
+                <li>Lead a subteam, including onboarding and project management.</li>
+              </ul>
+
+              <p class="body-section-label">Demo Video</p>
+              <div class="embed-wrap">
+                <div class="embed-label">▶ Strategy Demonstration</div>
+                <iframe src="https://drive.google.com/file/d/1HyTUw8yIxkKpx6703U09FTAcXFDTOw5_/preview" height="400" allow="autoplay" loading="lazy"></iframe>
+              </div>
+              <p>MuJoCo simulation: 5-minute 2v2 humanoid soccer match, final score 1–0. Red team: PPO-trained policies (trained in Isaac Lab on FC Barcelona tactical data) handling role switching, positioning, and shot selection. Blue team: untuned Bit-Bots (open source). Training and evaluation setup by HS for Michigan Wolverbot Kickers. Simulated humanoid models, not the 2027 Wolverbot competition robot.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── HRI paper (withheld) ── -->
+      <div class="project-card" id="hri-paper" data-cat="research">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Human-Robot Interaction · Research</p>
+            <h2 class="card-title">Title withheld per double-blind review policy</h2>
+            <p class="card-date">November 2026 – Present</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                First-author paper under review. Details withheld per double-blind review policy.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MAVRIC: Tour Guide Robot ── -->
+      <div class="project-card" id="tour-guide" data-cat="research">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Human-Robot Interaction · Research</p>
+            <h2 class="card-title">Mixed-Agent Tour Guide Robot (MAVRIC Lab)</h2>
+            <p class="card-date">Sept 2024 – Present</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                Study investigating the effects of a mixed-agent team (a physical robot paired with a projected virtual agent) on user satisfaction and learning performance in robot-guided tour scenarios. Introduces a novel metric, "Following," based on observable human behaviors. Published at IROS 2026.
+              </p>
+              <p class="body-section-label">Contributions</p>
+              <ul>
+                <li>Deployed and debugged dialogue, navigation, and interactive screens on a Toyota HSR (ROS Noetic); integrated and calibrated an RGB-D camera and LiDAR on a Jetson Orin and validated visual SLAM in Isaac Sim.</li>
+                <li>Programmed a C++ state machine with closed-loop PID control and ArUco marker detection (OpenCV) to keep the participant centered in the camera view; measured angle of rotation to quantify "Following" behavior.</li>
+                <li>Tracked human pose and facial expression with OpenPose and MediaPipe.</li>
+                <li>Built a Docker rosbag pipeline synchronizing audio, RGB video, LiDAR, and IMU streams for post-hoc analysis of participant engagement.</li>
+                <li>Helped draft study scripts and protocol, facilitated 25 of 30 sessions under participant-PII procedures, and analyzed survey, sensor, and interview data from the 30-person study with mixed-effects ANOVA (SPSS).</li>
+                <li>Received an IEEE IES Students and Young Professionals Paper Assistance award (1 of 15 globally) to present at IROS 2026.</li>
+              </ul>
+              <p>Additional ongoing work in this lab is withheld due to double-blind review.</p>
+
+              <p class="body-section-label">Media</p>
+              <div class="img-grid">
+                <div class="img-block">
+                  <img src="https://github.com/user-attachments/assets/59caac8c-e485-4115-b980-16ed2094ae46" alt="Robot projecting avatar">
+                  <div class="img-caption">Robot projecting virtual avatar</div>
+                </div>
+                <div class="img-block">
+                  <img src="https://i.postimg.cc/pTV0vjMt/Screenshot-2025-09-22-at-10-52-08-PM.png" alt="Point cloud reconstruction">
+                  <div class="img-caption">Point Cloud Reconstruction</div>
+                </div>
+              </div>
+
+              <p class="body-section-label">Demo Video</p>
+              <div class="embed-wrap">
+                <div class="embed-label">▶ Robot Tour Guide Demo</div>
+                <iframe src="https://drive.google.com/file/d/1cIRN7EqfuaCS5eBqZjPaujcDcbuMu6Em/preview" height="400" allow="autoplay" loading="lazy"></iframe>
+              </div>
+
+              <p class="body-section-label">Paper Video</p>
+              <div class="embed-wrap">
+                <div class="embed-label">▶ IROS 2026: Mixed-Agent Museum Tour Guide</div>
+                <iframe src="https://www.youtube.com/embed/EX94xZ72JVo" height="400" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+              </div>
+              <p>
+                Video for our IROS 2026 paper, <em>Mixed-Agent Museum Tour Guide Design Improves Gendered Learning Outcomes and Visitor Preferences</em>.
+                <a href="https://www.linkedin.com/posts/university-of-michigan-robotics_mixed-agent-museum-tour-guide-design-improves-activity-7508257682168963072-9ftg" target="_blank" rel="noopener">See the University of Michigan Robotics post on LinkedIn.</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── VPT ── -->
+      <div class="project-card" id="vpt" data-cat="research">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Computer Vision · SLAM</p>
+            <h2 class="card-title">Extracting Human Visual Perspective</h2>
+            <p class="card-date">Sept 2024 – May 2025</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                A multi-modal human VPT extraction algorithm using VSLAM and RGB-D data.
+                Estimates gaze direction and head pose to understand human perspective in real time.
+                Validated in simulated and real-world settings.
+              </p>
+
+              <p class="body-section-label">Visualization</p>
+              <div class="img-grid">
+                <div class="img-block">
+                  <a href="https://ibb.co/JjS27991" target="_blank">
+                    <img src="https://i.ibb.co/yFx5yrr9/Screenshot-2025-08-22-at-7-55-56-PM.png" alt="VPT Estimation Algorithm">
+                  </a>
+                  <div class="img-caption">VPT Estimation Algorithm</div>
+                </div>
+              </div>
+
+              <p class="body-section-label">UROP Poster</p>
+              <div class="embed-wrap">
+                <div class="embed-label">📄 Spring Symposium Poster (PDF)</div>
+                <iframe src="HS_2425_UROP_Poster.pdf" height="600" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ARV ── -->
+      <div class="project-card" id="arv" data-cat="team">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Autonomous Navigation · Sensor Fusion</p>
+            <h2 class="card-title">Sensor &amp; Navigation Engineer</h2>
+            <p class="card-date">Sept 2024 – May 2025</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                <a href="https://www.umarv.com/" target="_blank" class="card-link">Autonomous Robotic Vehicle</a>
+                — Ann Arbor, MI. Working on sensor fusion systems and autonomous navigation algorithms for competitive robotics applications.
+              </p>
+              <p class="body-section-label">Contributions</p>
+              <ul>
+                <li>Built context-aware sensor fusion pipeline switching between lane-following and no-man's land modes based on environment</li>
+                <li>Implemented GNSS + ZED2i fusion with Kalman Filter tuning for precise robot positioning in lane-following mode</li>
+                <li>Developed lat/lon-to-map coordinate conversion transforming GNSS data into local robot coordinate frame</li>
+                <li>Processed LiDAR PointCloud2 data and generated occupancy grids for obstacle detection in no-man's land</li>
+                <li>Authored ROS launch scripts automating sensor initialization and configuration across uBlox GPS, ZED2i camera, and Velodyne VLP-16 LiDAR</li>
+                <li>Diagnosed and resolved a previously undiagnosed sensor fusion failure that had limited competition performance</li>
+                <li>Co-authored Michigan's best year-on-year IGVC result and National Design Report Finalist recognition (2025)</li>
+                <li>View <a href="http://www.igvc.org/design/2025/18.pdf" target="_blank" class="card-link">Design Report</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ROB 320 ── -->
+      <div class="project-card" id="rob320" data-cat="course">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Robot Middleware · Networking · Kinematics</p>
+            <h2 class="card-title">Robot Operating Systems in C++</h2>
+            <p class="card-date">Winter 2026</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                Five projects from Robot Operating Systems (ROB 320) at Michigan, building the software layers of a robot from scratch in C++: from keyboard teleoperation and TCP sensor streaming on a physical MBot to a ROS-style publish/subscribe middleware and kinematics solvers for a robot arm.
+              </p>
+              <ul>
+                <li>Teleop Keyboard: built a command-line keyboard teleoperation interface for the MBot Omni, using named pipes (FIFOs) to parse key input and a driver program to forward drive commands to the control board over USB.</li>
+                <li>Click to Drive: wrote MBot and LiDAR driver programs that host TCP socket servers, streaming live laser range (RPLIDAR A1) and odometry data to a remote GUI over Wi-Fi and receiving position commands back.</li>
+                <li>Robot Interprocess eXchange (RIX): implemented a full publish/subscribe system (Node, Publisher, Subscriber, and Mediator classes) for asynchronous message streaming between nodes via topics.</li>
+                <li>Forward Kinematics: developed a coordinate-frame transformation library that parses a JSON robot description (JRDF, equivalent to URDF) and represents link and joint relationships as 3D homogeneous transforms using Eigen.</li>
+                <li>Inverse Kinematics: implemented a Gauss-Newton inverse kinematics solver for a serial-chain robot, computing the geometric Jacobian and iterating with its Moore-Penrose pseudoinverse.</li>
+              </ul>
+
+              <p class="body-section-label">Media</p>
+              <div class="media-grid">
+                <div class="media-item">
+                  <img src="forward_kinematics.png" alt="Click to Drive GUI showing live LiDAR and odometry">
+                  <p class="media-caption">Forward Kinematics</p>
+                </div>
+                <div class="media-item">
+                  <img src="inverse_kinematics.png" alt="Forward kinematics visualization of the robot arm">
+                  <p class="media-caption">Inverse Kinematics</p>
+                </div>
+              </div>
+
+              <p class="body-section-label">Click to Drive Demo</p>
+              <div class="embed-wrap">
+                <div class="embed-label">▶ Click to Drive Demo</div>
+                <iframe src="https://drive.google.com/file/d/1oqbRiV8SvDKO9LbilTiHVXMh3R_q4KB3/preview" height="400" allow="autoplay" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ROB 102 ── -->
+      <div class="project-card" id="rob102" data-cat="course">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Autonomous Navigation · Path Planning · Computer Vision</p>
+            <h2 class="card-title">Autonomous Navigation &amp; Vision on the MBot</h2>
+            <p class="card-date">Fall 2024</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                Four projects from Introduction to AI and Programming (ROB 102) at Michigan, programming a physical MBot in C++: from LiDAR-based wall following and bug navigation to breadth-first search path planning on a SLAM map and a vision-guided robot tour guide.
+              </p>
+              <ul>
+                <li>Wall Follower: programmed the MBot to drive square and star patterns, follow a person in 1D and 2D, and follow walls in real time using LiDAR.</li>
+                <li>Bug Navigation: designed a finite state machine that drives the robot to a goal position while navigating around obstacles.</li>
+                <li>Path Planning: implemented a grid graph and breadth-first search (BFS), then planned and drove paths on a graph initialized from the robot's SLAM map.</li>
+                <li>Robot Tour Guide: trained a computer vision model to recognize handwritten digits and used the BFS planner to route the robot between the recognized digits.</li>
+              </ul>
+
+              <p class="body-section-label">Wall Follower Demos</p>
+              <ul>
+                <li><a href="https://drive.google.com/file/d/1tMW7yRODxny66sLa-o42Muot1w4mKYjA/view?usp=sharing" target="_blank" rel="noopener">Drive Square Demo</a></li>
+                <li><a href="https://drive.google.com/file/d/1LWufWUzry9QBVPiw17irv8JxUTdeV4BC/view?usp=sharing" target="_blank" rel="noopener">Follow Me 1D Demo</a></li>
+                <li><a href="https://drive.google.com/file/d/1qEvuWSZ3VkWlhqoXxU7Be2pLKbptl9lT/view?usp=sharing" target="_blank" rel="noopener">Drive Star Demo</a></li>
+                <li><a href="https://drive.google.com/file/d/1-6NgjZ3PY8BDyGQ-sMeC_WCJ1zHDHbSd/view?usp=drive_link" target="_blank" rel="noopener">Follow Me 2D Demo</a></li>
+                <li><a href="https://drive.google.com/file/d/1SdfmCH3lXhFtj_JmQFho2R_S6ZB3bOaO/view?usp=sharing" target="_blank" rel="noopener">Wall Follower Demo</a></li>
+              </ul>
+
+              <p class="body-section-label">Bug Navigation Demos</p>
+              <ul>
+                <li><a href="https://drive.google.com/file/d/1KOR-LOGgDojt7m0uWE1eUbCL8nmE_8x8/view?usp=sharing" target="_blank" rel="noopener">Robot Hits the Spot Demo</a></li>
+                <li><a href="https://drive.google.com/file/d/1i5BkDj3tiplTPPgzpDKMhSkoJJNv6JMl/view?usp=sharing" target="_blank" rel="noopener">Bug Navigation Demo</a></li>
+              </ul>
+
+              <p class="body-section-label">Path Planning Demo</p>
+              <ul>
+                <li><a href="https://drive.google.com/file/d/1tD7yXpeFWob6sUvJ4zE0w73oueQjRw0V/view?usp=sharing" target="_blank" rel="noopener">Path Planning Demo</a></li>
+              </ul>
+
+              <p class="body-section-label">Robot Tour Guide Demo</p>
+              <div class="embed-wrap">
+                <div class="embed-label">▶ Robot Tour Guide Demo</div>
+                <iframe src="https://drive.google.com/file/d/1gf1H_tfLxHGF21J3EhD4G1wFY3L273W7/preview" height="400" allow="autoplay" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FIRST Software Member ── -->
+      <div class="project-card" id="first" data-cat="hs">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Software · Club</p>
+            <h2 class="card-title">FIRST Software Member</h2>
+            <p class="card-date">2022 – Apr 2023</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                Software Member of FRC team 'Iobotics (2438).
+              </p>
+              <p class="body-section-label">Contributions</p>
+              <ul>
+                <li>Led development of autonomous balancing software and object detection using AprilTags for localization.</li>
+                <li>Received FIRST Innovation in Control Award for "innovative use of computer vision modeled in AI" — competing against 37 teams including 13 from Asia.</li>
+                <li>FRC Member of 5-person pit crew: tested, troubleshot, and solved mechanical, electrical, and software issues under competition pressure.</li>
+              </ul>
+
+              <p class="body-section-label">Demo Video</p>
+              <div class="embed-wrap">
+                <div class="embed-label">▶ Autonomous Robot Demonstration</div>
+                <iframe src="https://drive.google.com/file/d/1D9FHouV4oqFB61mmQsDZqVOsVpxIHamN/preview" height="400" allow="autoplay" loading="lazy"></iframe>
+              </div>
+              <p>Our robot (2438 in the middle) performing and earning full points in autonomous section of FRC Hawaii Regionals in 2023.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Quadcopter ── -->
+      <div class="project-card" id="quadcopter" data-cat="hs">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Full stack</p>
+            <h2 class="card-title">Building a Quadcopter</h2>
+            <p class="card-date">Jan - May, 2023</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                Designed custom quadcopter!
+              </p>
+              <p class="body-section-label">Contributions</p>
+              <ul>
+                <li>Designed mechanism to release a paper airplane glider via transmitter radio.</li>
+                <li>Integrated and programmed an off-the-shelf flight controller, brushless motor, and wireless receiver.</li>
+              </ul>
+
+              <p class="body-section-label">Demo Video</p>
+              <div class="embed-wrap">
+                <div class="embed-label">▶ Drone Demo</div>
+                <iframe src="https://drive.google.com/file/d/1imrVO8mPWDAw7VVMy9_JGWWaxElxnEG2/preview" height="400" allow="autoplay" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ENGR 100 ── -->
+      <div class="project-card" id="engr100" data-cat="course">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Embedded Systems · Sensing · Closed-Loop Control</p>
+            <h2 class="card-title">Black Ice Detection &amp; Treatment Robot</h2>
+            <p class="card-date">Fall 2024</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                Team project from Robotics &amp; Mechanisms (ENGR 100) at Michigan: a fully autonomous mBot-based system that detects ice using thermal sensors and deploys salt through a closed-loop actuation mechanism to mitigate hazards.
+              </p>
+              <ul>
+                <li>Designed and built a closed-loop embedded sensing system using an Arduino Leonardo, IR sensors, and a thermal camera for real-time black ice detection.</li>
+                <li>Integrated detection and treatment into one automated system, where a sensor reading triggers salt deployment without human intervention.</li>
+                <li>Improved detection accuracy from 50% to 80% by iteratively testing and tuning the detection algorithm on the physical sensor system.</li>
+              </ul>
+
+              <p class="body-section-label">Demo Video</p>
+              <div class="embed-wrap">
+                <div class="embed-label">▶ Autonomous Ice Detection and Salt Deployment Robot</div>
+                <iframe src="https://drive.google.com/file/d/17ZlVzMXgGTChrUjP7URGmZwl4OO1bvt3/preview" height="400" allow="autoplay" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── J&J Internship ── -->
+      <div class="project-card" id="jnj" data-cat="internship">
+        <div class="card-header">
+          <div>
+            <p class="card-meta">Internship · MedTech R&amp;D</p>
+            <h2 class="card-title">Haptic Interface Design Intern</h2>
+            <p class="card-date">June 2024 – August 2024</p>
+          </div>
+          <div class="card-toggle">+</div>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="card-body-content">
+              <p>
+                <a href="https://www.jnj.com/medtech" target="_blank" class="card-link">Johnson &amp; Johnson MedTech R&amp;D</a>
+                — Santa Clara, CA. Worked on <a href="https://www.jnjmedtech.com/en-US/products/robotics/ottava-robotic-surgical-system/" target="_blank" class="card-link"> OTTAVA's</a> haptic interface design for medical devices, improving ergonomics and user experience through mechanical engineering solutions.
+              </p>
+              <p class="body-section-label">Contributions</p>
+              <ul>
+                <li>Reduced device setup time by 50% by prototyping custom motor connectors and shaft fixtures.</li>
+                <li>Improved joint durability by 150% through mechanical testing and alloy screw replacement.</li>
+                <li>Developed custom motor mounts with integrated torque sensors for friction measurement, optimizing motor selection.</li>
+                <li>Collaborated with cross-functional teams on medical device prototyping and testing.</li>
+                <li>Conducted mechanical analysis and component validation for haptic feedback systems.</li>
+              </ul>
+
+              <p class="body-section-label">Presentation</p>
+              <div class="embed-wrap">
+                <div class="embed-label">📄 Final Presentation Slides (PDF)</div>
+                <iframe src="HS_jnj_final_presentation.pdf" height="600" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    
+  </div>
 
   <script>
     /* ─ Theme ─ */
     function applyTheme(dark) {
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
       document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
     }
-    function toggleTheme() {
-      applyTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
-    }
-    const saved = localStorage.getItem('theme');
+    function toggleTheme() { applyTheme(document.documentElement.getAttribute('data-theme') !== 'dark'); }
+    let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
     applyTheme(saved ? saved === 'dark' : true);
 
-    /* ─ Expand / Collapse ─ */
-    function toggleCard(headerEl) {
-      const card = headerEl.closest('.project-card');
-      card.classList.toggle('open');
+    /* ─ Data from the store ─ */
+    const $ = id => document.getElementById(id);
+    const cards = Array.from(document.querySelectorAll('#store .project-card')).map(el => ({
+      el, id: el.id, cat: el.dataset.cat,
+      meta:  el.querySelector('.card-meta').textContent.trim(),
+      title: el.querySelector('.card-title').textContent.trim(),
+      date:  el.querySelector('.card-date').textContent.trim(),
+      body:  el.querySelector('.card-body-content')
+    }));
+
+    let filter = 'all', query = '', current = null, tab = 0;
+    const MEDIA = /media|video|demo|visuali[sz]ation|poster|presentation|results/i;
+
+    const visible = () => cards.filter(c =>
+      (filter === 'all' || c.cat === filter) &&
+      (!query || (c.title + ' ' + c.meta + ' ' + c.body.textContent).toLowerCase().includes(query)));
+
+    /* ─ Sidebar list ─ */
+    function renderList() {
+      const v = visible(), list = $('list');
+      list.innerHTML = '';
+      v.forEach(c => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.className = 'item' + (c === current ? ' active' : '');
+        b.dataset.id = c.id;
+        b.innerHTML = '<span class="item-meta"></span><span class="item-title"></span><span class="item-date"></span>';
+        b.children[0].textContent = c.meta; b.children[1].textContent = c.title; b.children[2].textContent = c.date;
+        b.addEventListener('click', () => select(c));
+        li.appendChild(b); list.appendChild(li);
+      });
+      $('empty').style.display = v.length ? 'none' : 'block';
     }
 
-    /* ─ Scroll reveal ─ */
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          const delay = (e.target.dataset.index || 0) * 80;
-          setTimeout(() => e.target.classList.add('visible'), delay);
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    /* ─ Split a project into Overview / Demos & Media ─ */
+    function split(c) {
+      const kids = Array.from(c.body.children);
+      const i = kids.findIndex(k => k.classList.contains('body-section-label') && MEDIA.test(k.textContent));
+      if (i <= 0) return [{ name: 'Overview', nodes: kids }];
+      return [{ name: 'Overview', nodes: kids.slice(0, i) }, { name: 'Demos & Media', nodes: kids.slice(i) }];
+    }
 
-    document.querySelectorAll('.project-card').forEach(el => observer.observe(el));
+    function renderPanel(c, groups) {
+      const p = $('panel');
+      p.innerHTML = '';
+      p.style.animation = 'none'; void p.offsetWidth; p.style.animation = '';
+      groups[tab].nodes.forEach(n => p.appendChild(n.cloneNode(true)));
+    }
+
+    /* ─ Select a project ─ */
+    function select(c, opts) {
+      opts = opts || {};
+      current = c; tab = 0;
+      $('vMeta').textContent = c.meta; $('vTitle').textContent = c.title; $('vDate').textContent = c.date;
+      const groups = split(c);
+      const tabs = $('tabs');
+      tabs.innerHTML = '';
+      tabs.classList.toggle('single', groups.length < 2);
+      $('vhead').classList.toggle('no-tabs', groups.length < 2);
+      groups.forEach((g, i) => {
+        const t = document.createElement('button');
+        t.className = 'tab' + (i === 0 ? ' active' : ''); t.textContent = g.name;
+        t.setAttribute('role', 'tab');
+        t.addEventListener('click', () => {
+          tab = i;
+          Array.from(tabs.children).forEach((x, j) => x.classList.toggle('active', j === i));
+          renderPanel(c, groups);
+        });
+        tabs.appendChild(t);
+      });
+      renderPanel(c, groups);
+      const v = visible(), idx = v.indexOf(c);
+      $('vCount').textContent = (idx + 1) + ' / ' + v.length;
+      Array.from(document.querySelectorAll('.item')).forEach(b => {
+        const on = b.dataset.id === c.id; b.classList.toggle('active', on);
+        if (on && !opts.noScroll) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+      history.replaceState(null, '', '#' + c.id);
+      if (opts.reveal && window.innerWidth <= 960) {
+        $('viewer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function step(d) {
+      const v = visible(); if (!v.length) return;
+      const i = v.indexOf(current);
+      select(v[(i + d + v.length) % v.length]);
+    }
+    $('prev').addEventListener('click', () => step(-1));
+    $('next').addEventListener('click', () => step(1));
+
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowUp'   || e.key === 'ArrowLeft')  { e.preventDefault(); step(-1); }
+    });
+
+    /* ─ Filters + search ─ */
+    function refresh() {
+      const v = visible();
+      if (!v.includes(current)) { if (v.length) select(v[0], { noScroll: true }); }
+      renderList();
+      if (current && v.includes(current)) {
+        $('vCount').textContent = (v.indexOf(current) + 1) + ' / ' + v.length;
+      }
+    }
+    Array.from(document.querySelectorAll('.chip')).forEach(ch => {
+      const f = ch.dataset.filter;
+      const n = f === 'all' ? cards.length : cards.filter(c => c.cat === f).length;
+      const s = document.createElement('span'); s.className = 'chip-count'; s.textContent = n; ch.appendChild(s);
+      ch.addEventListener('click', () => {
+        filter = f;
+        document.querySelectorAll('.chip').forEach(x => {
+          const on = x === ch; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        refresh();
+      });
+    });
+    $('search').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); refresh(); });
+
+    /* ─ Start (deep link or first project) ─ */
+    const start = cards.find(c => c.id === location.hash.slice(1)) || cards[0];
+    renderList();
+    select(start, { noScroll: false });
   </script>
 </body>
 </html>

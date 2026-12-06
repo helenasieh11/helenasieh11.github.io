@@ -376,6 +376,85 @@
   <!-- PROJECTS -->
   <main>
 
+
+     <!-- ── Project 0: ROB 330 ── -->
+  <div class="project-card" data-index="0">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div>
+        <p class="card-meta">Software</p>
+        <h2 class="card-title">Autonomous Maze Exploration &amp; 3DGS SLAM (ROB 330)</h2>
+        <p class="card-date">Fall 2026</p>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <div class="card-body-content">
+          <p>
+            Team project building an end-to-end ROS 2 navigation stack on a physical MBot: localization, mapping, path planning, and autonomous exploration in a real-world maze, plus visual SLAM with 3D Gaussian splatting.
+          </p>
+          <p class="body-section-label">Contributions</p>
+          <ul>
+            <li>Implemented A* path planning with an obstacle-distance grid and line-of-sight waypoint pruning, so the robot keeps a safe distance from walls.</li>
+            <li>Built frontier-based exploration: BFS frontier detection, clustering, and centroid goal selection let the robot pick its own goals in unknown space.</li>
+            <li>Implemented Monte Carlo localization (particle filter), 2D occupancy-grid mapping, and closed-loop PID waypoint following.</li>
+            <li>Implemented Gaussian-splatting SLAM with localization and navigation on the MBot (visual/semantic SLAM).</li>
+            <li>Traced odometry drift to wheel slip using rosbags in RViz and Foxglove.</li>
+          </ul>
+  
+          <p class="body-section-label">Demo Video</p>
+          <div class="embed-wrap">
+            <div class="embed-label">▶ A* Planner and Autonomous Maze Exploration</div>
+            <iframe src="https://drive.google.com/file/d/1LrwBpVJuPTJC6L8PfudfugnRoMalP791/view?usp=drive_link/preview" height="400" allow="autoplay"></iframe>
+            <iframe src="https://drive.google.com/file/d/1gIkqo6e34ZCYHApGQxIDogxLGCtOhFkn/view?usp=drive_link/preview" height="400" allow="autoplay"></iframe>
+          </div>
+          <p>MBot autonomously exploring and navigating a real-world lab maze. Visualized in Foxglove with the planned path.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ── Project 1: ROB 498 ── -->
+  <div class="project-card" data-index="1">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div>
+        <p class="card-meta">Perception</p>
+        <h2 class="card-title">3D Perception &amp; Robot Collision Checking (ROB 498)</h2>
+        <p class="card-date">Fall 2026</p>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <div class="card-body-content">
+          <p>
+            Course lab comparing 3D scene representations as collision checkers for a robot: semantic segmentation of a sensor point cloud, 3D Gaussian splatting, a feed-forward 3D foundation model (VGGT), and a TSDF baseline, all tested on the same ScanNet++ room.
+          </p>
+  
+          <p class="body-section-label">Contributions</p>
+          <ul>
+            <li>Trained a MinkowskiNet-style sparse U-Net (spconv) for 3D semantic segmentation, fit 3D Gaussian splats from 195 posed images, and ran the pretrained VGGT model with scale alignment to the ground truth.</li>
+            <li>Built one collision query per representation ("is anything within the robot's radius?") and scored them on 2,000 robot positions with a safety-weighted cost that counts a missed obstacle as 10× worse than a false alarm.</li>
+            <li>Found that the most photorealistic model (3DGS, 24.7 dB PSNR) marked 93% of free space as blocked, while segmentation had the lowest collision cost and the TSDF was the cheapest to build (2 s).</li>
+            <li>Takeaway: how good a scene looks does not predict how safely a robot can plan through it.</li>
+          </ul>
+  
+          <p class="body-section-label">Results</p>
+          <img src="https://drive.google.com/file/d/1jY-hSYFNI8Rk7Ko2c1omHVeSsXB2QIiM/view?usp=sharing"
+               alt="Bar chart of missed-obstacle and false-alarm rates for segmentation, 3DGS, VGGT and TSDF"
+               style="width:100%; max-width:600px; display:block; margin:0 auto;">
+          <p>3DGS never misses an obstacle, but only because it calls 93% of free space blocked. Segmentation gives the best balance of the two errors.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+    
+
     <!-- ── Project 0: HRI Paper ── -->
     <div class="project-card" data-index="0">
       <div class="card-header" onclick="toggleCard(this)">
@@ -682,7 +761,7 @@
       <div class="card-header" onclick="toggleCard(this)">
         <div>
           <p class="card-meta"> Software · Club </p>
-          <h2 class="card-title"> FRC Software Member</h2>
+          <h2 class="card-title"> FIRST Software Member</h2>
           <p class="card-date"> 2022 – Apr 2023</p>
         </div>
         <div class="card-toggle">+</div>

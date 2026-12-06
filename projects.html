@@ -604,7 +604,7 @@
     
 
     <!-- ── Project 1: Tour Guide Robot ── -->
-    <div class="project-card" data-index="0">
+    <!-- <div class="project-card" data-index="0">
       <div class="card-header" onclick="toggleCard(this)">
         <div>
           <p class="card-meta">Human-Robot Interaction · Research</p>
@@ -649,7 +649,64 @@
           </div>
         </div>
       </div>
+    </div> -->
+    <div class="project-card" data-index="4">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div>
+        <p class="card-meta">Human-Robot Interaction · Research</p>
+        <h2 class="card-title">Mixed-Agent Tour Guide Robot (MAVRIC Lab)</h2>
+        <p class="card-date">Sept 2024 – Present</p>
+      </div>
+      <div class="card-toggle">+</div>
     </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <div class="card-body-content">
+          <p>
+            Study investigating the effects of a mixed-agent team (a physical robot paired with a projected virtual agent) on user satisfaction and learning performance in robot-guided tour scenarios. Introduces a novel metric, "Following," based on observable human behaviors. Published at IROS 2026.
+          </p>
+          <p class="body-section-label">Contributions</p>
+          <ul>
+            <li>Deployed and debugged dialogue, navigation, and interactive screens on a Toyota HSR (ROS Noetic); integrated and calibrated an RGB-D camera and LiDAR on a Jetson Orin and validated visual SLAM in Isaac Sim.</li>
+            <li>Programmed a C++ state machine with closed-loop PID control and ArUco marker detection (OpenCV) to keep the participant centered in the camera view; measured angle of rotation to quantify "Following" behavior.</li>
+            <li>Tracked human pose and facial expression with OpenPose and MediaPipe.</li>
+            <li>Built a Docker rosbag pipeline synchronizing audio, RGB video, LiDAR, and IMU streams for post-hoc analysis of participant engagement.</li>
+            <li>Helped draft study scripts and protocol, facilitated 25 of 30 sessions under participant-PII procedures, and analyzed survey, sensor, and interview data from the 30-person study with mixed-effects ANOVA (SPSS).</li>
+            <li>Received an IEEE IES Students and Young Professionals Paper Assistance award (1 of 15 globally) to present at IROS 2026.</li>
+          </ul>
+          <p>Additional ongoing work in this lab is withheld due to double-blind review.</p>
+  
+          <p class="body-section-label">Media</p>
+          <div class="img-grid">
+            <div class="img-block">
+              <img src="https://github.com/user-attachments/assets/59caac8c-e485-4115-b980-16ed2094ae46" alt="Robot projecting avatar">
+              <div class="img-caption">Robot projecting virtual avatar</div>
+            </div>
+            <div class="img-block">
+              <img src="https://i.postimg.cc/pTV0vjMt/Screenshot-2025-09-22-at-10-52-08-PM.png" alt="Point cloud reconstruction">
+              <div class="img-caption">Point Cloud Reconstruction</div>
+            </div>
+          </div>
+  
+          <p class="body-section-label">Demo Video</p>
+          <div class="embed-wrap">
+            <div class="embed-label">▶ Robot Tour Guide Demo</div>
+            <iframe src="https://drive.google.com/file/d/1cIRN7EqfuaCS5eBqZjPaujcDcbuMu6Em/preview" height="400" allow="autoplay"></iframe>
+          </div>
+  
+          <p class="body-section-label">Paper Video</p>
+          <div class="embed-wrap">
+            <div class="embed-label">▶ IROS 2026: Mixed-Agent Museum Tour Guide</div>
+            <iframe src="https://www.youtube.com/embed/EX94xZ72JVo" height="400" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          </div>
+          <p>
+            Video for our IROS 2026 paper, <em>Mixed-Agent Museum Tour Guide Design Improves Gendered Learning Outcomes and Visitor Preferences</em>.
+            <a href="https://www.linkedin.com/posts/university-of-michigan-robotics_mixed-agent-museum-tour-guide-design-improves-activity-7508257682168963072-9ftg" target="_blank" rel="noopener">See the University of Michigan Robotics post on LinkedIn.</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
 
     <!-- ── Project 2: VPT ── -->
     <div class="project-card" data-index="1">

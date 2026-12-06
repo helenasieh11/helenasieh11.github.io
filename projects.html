@@ -376,7 +376,6 @@
   <!-- PROJECTS -->
   <main>
 
-
      <!-- ── Project 0: ROB 330 ── -->
   <div class="project-card" data-index="0">
     <div class="card-header" onclick="toggleCard(this)">
@@ -451,6 +450,40 @@
     </div>
   </div>
 
+
+    <!-- ── Project 2: RoboCup shared field map ── -->
+    <div class="project-card" data-index="2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div>
+          <p class="card-meta">Software</p>
+          <h2 class="card-title">Multi-Robot Shared Field Map (RoboCup)</h2>
+          <p class="card-date">2026 – Present</p>
+        </div>
+        <div class="card-toggle">+</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="card-body-content">
+            <p>
+              A ROS 2 node that merges what two humanoid soccer robots each detect (ball, teammate, opponent) into one shared map of the field, so the pair can plan together.
+            </p>
+            <p class="body-section-label">Contributions</p>
+            <ul>
+              <li>Built the ROS 2 shared-map node using ROMAN/CLIPPER graph-based data association to correct drift between robots and resolve field-symmetry ambiguity.</li>
+              <li>Benchmarked against a nearest-neighbor baseline in MuJoCo, raising field coverage from 44% (single-robot view) to 75% across 1,000 simulated trials.</li>
+              <li>Profiled the on-robot vision pipeline (RealSense D435i on a Jetson Orin NX) and found a ~5x inference bottleneck: 15.6 Hz camera input vs. 3.2 Hz detector output.</li>
+            </ul>
+    
+            <p class="body-section-label">Demo Video</p>
+            <div class="embed-wrap">
+              <div class="embed-label">▶ Shared Field Map</div>
+              <iframe src="https://drive.google.com/file/d/1UvZu4s0R8WHm4J2w0L-YxOS4O8iYIVpy/view?usp=drive_link/preview" height="400" allow="autoplay"></iframe>
+            </div>
+            <p>Two simulated humanoids building a shared map of the field. Simulated humanoid models, not the 2027 Wolverbot competition robot.</p>
+          </div>
+        </div>
+      </div>
+    </div>
 
 
     
